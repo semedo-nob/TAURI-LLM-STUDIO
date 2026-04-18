@@ -16,7 +16,7 @@ Comprehensive testing guide for verifying all features work correctly.
 ollama serve
 
 # Terminal 2: Start dev environment
-cd /home/nelson/nelson-ai-assistant
+cd /home/nelson/TAURI-LLM-STUDIO
 export NELSON_AI_PYTHON=/home/nelson/anaconda3/bin/python3
 export NELSON_AI_MODEL=/home/nelson/models/gemma-2b-it-q4.gguf
 export NELSON_AI_ASSISTANT=/home/nelson/ai-assistant/assistant.py
@@ -48,7 +48,7 @@ All paths green, no missing dependencies errors.
 
 **Log Check:**
 ```bash
-cat /home/nelson/nelson-ai-assistant/.tauri_agent_logs/actions.jsonl | tail -5
+cat /home/nelson/TAURI-LLM-STUDIO/.tauri_agent_logs/actions.jsonl | tail -5
 # Should see health check logged
 ```
 
@@ -71,7 +71,7 @@ No crashes, smooth transitions, proper status updates.
 
 **Log Check:**
 ```bash
-grep "worker_started\|worker_stopped" /home/nelson/nelson-ai-assistant/.tauri_agent_logs/actions.jsonl
+grep "worker_started\|worker_stopped" /home/nelson/TAURI-LLM-STUDIO/.tauri_agent_logs/actions.jsonl
 ```
 
 ---
@@ -97,7 +97,7 @@ grep "worker_started\|worker_stopped" /home/nelson/nelson-ai-assistant/.tauri_ag
 
 **Log Check:**
 ```bash
-grep "model_switch" /home/nelson/nelson-ai-assistant/.tauri_agent_logs/actions.jsonl
+grep "model_switch" /home/nelson/TAURI-LLM-STUDIO/.tauri_agent_logs/actions.jsonl
 # Should show: previous model → new model
 ```
 
@@ -118,7 +118,7 @@ cat ~/.config/llm-workspace-assistant/config.toml | grep "provider\|model"
 
 **Steps:**
 1. Click "Open Workspace" button
-2. Select `/home/nelson/nelson-ai-assistant` (this project)
+2. Select `/home/nelson/TAURI-LLM-STUDIO` (this project)
 3. Wait for tree to load (shows files)
 4. In chat input: type `"Explain the RAG system in lib.rs"`
 5. Send message
@@ -132,7 +132,7 @@ cat ~/.config/llm-workspace-assistant/config.toml | grep "provider\|model"
 
 **Log Check:**
 ```bash
-grep "ask_ai\|rag_query" /home/nelson/nelson-ai-assistant/.tauri_agent_logs/actions.jsonl | tail -3
+grep "ask_ai\|rag_query" /home/nelson/TAURI-LLM-STUDIO/.tauri_agent_logs/actions.jsonl | tail -3
 ```
 
 ---
@@ -159,7 +159,7 @@ grep "ask_ai\|rag_query" /home/nelson/nelson-ai-assistant/.tauri_agent_logs/acti
 
 **Log Check:**
 ```bash
-grep "read_workspace" /home/nelson/nelson-ai-assistant/.tauri_agent_logs/actions.jsonl | tail -1
+grep "read_workspace" /home/nelson/TAURI-LLM-STUDIO/.tauri_agent_logs/actions.jsonl | tail -1
 ```
 
 ---
@@ -192,13 +192,13 @@ grep "read_workspace" /home/nelson/nelson-ai-assistant/.tauri_agent_logs/actions
 
 **Assertion:**
 ```bash
-cat /home/nelson/nelson-ai-assistant/test-edit.txt
+cat /home/nelson/TAURI-LLM-STUDIO/test-edit.txt
 # Should still say: Original content
 ```
 
 **Log Check:**
 ```bash
-grep "preview_workspace_write" /home/nelson/nelson-ai-assistant/.tauri_agent_logs/actions.jsonl | tail -1
+grep "preview_workspace_write" /home/nelson/TAURI-LLM-STUDIO/.tauri_agent_logs/actions.jsonl | tail -1
 ```
 
 ---
@@ -216,7 +216,7 @@ grep "preview_workspace_write" /home/nelson/nelson-ai-assistant/.tauri_agent_log
 3. Check file now has "Updated content"
 4. Verify backup created:
    ```bash
-   ls -la /home/nelson/nelson-ai-assistant/.tauri_agent_logs/backups/ | grep test-edit
+   ls -la /home/nelson/TAURI-LLM-STUDIO/.tauri_agent_logs/backups/ | grep test-edit
    # Should show: test-edit_txt_<TIMESTAMP>.bak
    ```
 
@@ -227,7 +227,7 @@ grep "preview_workspace_write" /home/nelson/nelson-ai-assistant/.tauri_agent_log
 
 **Log Check:**
 ```bash
-grep "file_write" /home/nelson/nelson-ai-assistant/.tauri_agent_logs/actions.jsonl | tail -1
+grep "file_write" /home/nelson/TAURI-LLM-STUDIO/.tauri_agent_logs/actions.jsonl | tail -1
 # Should show: confirmed write + backup path
 ```
 
@@ -243,7 +243,7 @@ grep "file_write" /home/nelson/nelson-ai-assistant/.tauri_agent_logs/actions.jso
 3. Verify folder appears in tree
 4. Check disk:
    ```bash
-   ls -la /home/nelson/nelson-ai-assistant/test-folder
+   ls -la /home/nelson/TAURI-LLM-STUDIO/test-folder
    # Should show directory
    ```
 
@@ -268,7 +268,7 @@ grep "file_write" /home/nelson/nelson-ai-assistant/.tauri_agent_logs/actions.jso
 4. Check for confirmation: "Indexed X files, Y chunks"
 5. Verify index file created:
    ```bash
-   find /home/nelson/nelson-ai-assistant/.tauri_agent_logs -name "rag-index-*.json" | head -1
+   find /home/nelson/TAURI-LLM-STUDIO/.tauri_agent_logs -name "rag-index-*.json" | head -1
    ```
 
 **Expected Result:**
@@ -278,7 +278,7 @@ grep "file_write" /home/nelson/nelson-ai-assistant/.tauri_agent_logs/actions.jso
 
 **Log Check:**
 ```bash
-grep "rag_index" /home/nelson/nelson-ai-assistant/.tauri_agent_logs/actions.jsonl | tail -1
+grep "rag_index" /home/nelson/TAURI-LLM-STUDIO/.tauri_agent_logs/actions.jsonl | tail -1
 ```
 
 ---
@@ -310,7 +310,7 @@ grep "rag_index" /home/nelson/nelson-ai-assistant/.tauri_agent_logs/actions.json
 
 **Manual Verification:**
 ```bash
-cat /home/nelson/nelson-ai-assistant/.tauri_agent_logs/actions.jsonl | jq '.action_type' | sort | uniq -c
+cat /home/nelson/TAURI-LLM-STUDIO/.tauri_agent_logs/actions.jsonl | jq '.action_type' | sort | uniq -c
 # Should show variety of action types
 ```
 
@@ -330,7 +330,7 @@ cat /home/nelson/nelson-ai-assistant/.tauri_agent_logs/actions.jsonl | jq '.acti
 4. Confirm the rollback
 5. Check file:
    ```bash
-   cat /home/nelson/nelson-ai-assistant/test-edit.txt
+   cat /home/nelson/TAURI-LLM-STUDIO/test-edit.txt
    # Should show: Original content
    ```
 
@@ -341,7 +341,7 @@ cat /home/nelson/nelson-ai-assistant/.tauri_agent_logs/actions.jsonl | jq '.acti
 
 **Log Check:**
 ```bash
-grep "rollback\|rolled_back" /home/nelson/nelson-ai-assistant/.tauri_agent_logs/actions.jsonl | tail -1
+grep "rollback\|rolled_back" /home/nelson/TAURI-LLM-STUDIO/.tauri_agent_logs/actions.jsonl | tail -1
 ```
 
 ---
@@ -443,7 +443,7 @@ grep "recent_projects" ~/.config/llm-workspace-assistant/config.toml
 
 **Log Check:**
 ```bash
-grep "command_validated\|blocked" /home/nelson/nelson-ai-assistant/.tauri_agent_logs/actions.jsonl
+grep "command_validated\|blocked" /home/nelson/TAURI-LLM-STUDIO/.tauri_agent_logs/actions.jsonl
 ```
 
 ---
@@ -500,7 +500,7 @@ time npm run tauri test -- rag_index
 time npm run tauri test -- rag_query
 
 # Monitor resource usage:
-top -p $(pgrep -f 'nelson-ai-assistant')
+top -p $(pgrep -f 'TAURI-LLM-STUDIO')
 ```
 
 ---
@@ -534,15 +534,15 @@ Run after any changes to core functionality:
 
 ```bash
 # Remove test files
-rm -f /home/nelson/nelson-ai-assistant/test-*.txt
-rm -rf /home/nelson/nelson-ai-assistant/test-folder
+rm -f /home/nelson/TAURI-LLM-STUDIO/test-*.txt
+rm -rf /home/nelson/TAURI-LLM-STUDIO/test-folder
 
 # View final logs
-cat /home/nelson/nelson-ai-assistant/.tauri_agent_logs/actions.jsonl | jq -s 'length'
+cat /home/nelson/TAURI-LLM-STUDIO/.tauri_agent_logs/actions.jsonl | jq -s 'length'
 # Should show ~50+ actions logged
 
 # Disk usage check
-du -sh /home/nelson/nelson-ai-assistant/.tauri_agent_logs/
+du -sh /home/nelson/TAURI-LLM-STUDIO/.tauri_agent_logs/
 # Backups should be <1MB
 ```
 

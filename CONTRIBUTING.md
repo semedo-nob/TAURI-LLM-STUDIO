@@ -18,8 +18,8 @@ Be respectful, inclusive, and constructive in all interactions.
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/nelson-ai-assistant.git
-cd nelson-ai-assistant
+git clone https://github.com/yourusername/TAURI-LLM-STUDIO.git
+cd TAURI-LLM-STUDIO
 
 # Install Node dependencies
 npm install
