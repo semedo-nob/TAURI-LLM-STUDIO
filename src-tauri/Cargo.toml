@@ -1,0 +1,23 @@
+[package]
+name = "nelson-ai-assistant"
+version = "0.1.0"
+description = "Local desktop AI assistant powered by Gemma GGUF"
+authors = ["Nelson"]
+edition = "2021"
+
+[lib]
+name = "nelson_ai_assistant_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.0.1", features = [] }
+
+[dependencies]
+dirs = "6.0"
+rfd = "0.15"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+similar = "2.7"
+tauri = { version = "2.1.1", features = [] }
+toml = "0.8"

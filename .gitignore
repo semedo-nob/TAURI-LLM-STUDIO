@@ -1,0 +1,17 @@
+node_modules
+dist
+src-tauri/target
+*.log
+
+# AI Assistant logs and backups
+.tauri_agent_logs/
+
+# Build outputs
+build/
+dist-tauri/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
