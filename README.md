@@ -2,6 +2,9 @@
 
 A native desktop AI workspace assistant built with **Tauri**, **React**, **TypeScript**, and **Rust**. Bring your own local LLM or use remote providers like OpenAI. Includes RAG-powered code search, dry-run file editing with full rollback support, and cross-platform configuration.
 
+> [!NOTE]
+> This project is hosted at [semedo-nob/TAURI-LLM-STUDIO](https://github.com/semedo-nob/TAURI-LLM-STUDIO) but is primarily identified as **Nelson AI Assistant**.
+
 ![Platform Support](https://img.shields.io/badge/platform-linux%20%7C%20macos%20%7C%20windows-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Tauri](https://img.shields.io/badge/tauri-2.1.1-purple)
@@ -137,8 +140,8 @@ log_level = "info"
 
 ```bash
 # Clone repository
-git clone https://github.com/semedo-nob/nelson-ai-assistant.git
-cd nelson-ai-assistant
+git clone https://github.com/semedo-nob/TAURI-LLM-STUDIO.git
+cd TAURI-LLM-STUDIO
 
 # Install dependencies
 npm install
@@ -231,7 +234,7 @@ npm run tauri build
 ## 📚 Architecture
 
 ```
-nelson-ai-assistant/
+TAURI-LLM-STUDIO/
 ├── src/                    # React + TypeScript frontend
 │   ├── App.tsx            # Main UI component
 │   ├── main.tsx           # Entry point
@@ -311,9 +314,9 @@ MIT License - see [LICENSE](LICENSE) file for details.
 
 ## 🤝 Support
 
-- 📖 [Full Documentation](https://github.com/semedo-nob/nelson-ai-assistant/wiki)
-- 🐛 [Issue Tracker](https://github.com/semedo-nob/nelson-ai-assistant/issues)
-- 💬 [Discussions](https://github.com/semedo-nob/nelson-ai-assistant/discussions)
+- 📖 [Full Documentation](https://github.com/semedo-nob/TAURI-LLM-STUDIO/wiki)
+- 🐛 [Issue Tracker](https://github.com/semedo-nob/TAURI-LLM-STUDIO/issues)
+- 💬 [Discussions](https://github.com/semedo-nob/TAURI-LLM-STUDIO/discussions)
 
 ## 🎬 Demo
 
